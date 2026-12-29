@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Class Hotel & Apartments — Mpape, Abuja</title>
+<meta name="description" content="Upper-class hotel and apartments in Mpape, Abuja. Book the Super Executive Suite online.">
+<style>
+  :root{
+    --gold:#c9a227; --gold-dark:#a8861b; --ink:#141414; --muted:#6b6b6b;
+    --bg:#faf8f3; --card:#ffffff; --line:#e7e1d3; --ok:#1f7a4d; --err:#b3261e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.95);color:#fff;backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-size:1.15rem;letter-spacing:.5px}
+  .brand span{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;font-size:.92rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .nav-links a{opacity:.85;transition:.2s}
+  .nav-links a:hover{opacity:1;color:var(--gold)}
+  .nav-cta{background:var(--gold);color:#141414;padding:9px 18px;border-radius:4px;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.9rem}
+  .nav-cta:hover{background:var(--gold-dark);color:#fff}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* Hero */
+  .hero{position:relative;min-height:78vh;display:flex;align-items:center;color:#fff;
+    background:linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.7)),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat}
+  .hero-inner{max-width:640px;padding:80px 0}
+  .eyebrow{color:var(--gold);letter-spacing:3px;font-size:.78rem;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin-bottom:16px}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;margin-bottom:18px;font-weight:400}
+  .hero p{font-size:1.05rem;opacity:.92;margin-bottom:30px;max-width:520px}
+  .btn{display:inline-block;padding:14px 30px;border-radius:4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:.2s}
+  .btn-gold{background:var(--gold);color:#141414}
+  .btn-gold:hover{background:var(--gold-dark);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);margin-left:12px}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* Sections */
+  section{padding:84px 0}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 52px}
+  .section-head .eyebrow{color:var(--gold-dark)}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:400;margin-bottom:14px}
+  .section-head p{color:var(--muted)}
+
+  /* Features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px 24px}
+  .feature h3{font-size:1.05rem;margin-bottom:8px;color:var(--gold-dark)}
+  .feature p{font-size:.92rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+
+  /* Rooms */
+  .rooms{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .room{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+  .room img{height:210px;object-fit:cover;width:100%}
+  .room-body{padding:24px;display:flex;flex-direction:column;flex:1}
+  .room-body h3{font-size:1.25rem;font-weight:400;margin-bottom:4px}
+  .price{color:var(--gold-dark);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:.95rem;margin-bottom:14px}
+  .price small{color:var(--muted);font-weight:400}
+  .room ul{list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.9rem;color:#333;margin-bottom:20px;flex:1}
+  .room ul li{padding:5px 0 5px 22px;position:relative}
+  .room ul li::before{content:"✓";position:absolute;left:0;color:var(--gold-dark);font-weight:700}
+  .room .btn{width:100%;text-align:center}
+
+  /* Booking */
+  .booking{background:linear-gradient(135deg,#1a1a1a,#2a2416);color:#fff}
+  .booking .section-head h2{color:#fff}
+  .booking .section-head p{color:#cfc9b8}
+  .booking-card{background:#fff;color:var(--ink);border-radius:12px;max-width:820px;margin:0 auto;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .booking-card h3{font-weight:400;font-size:1.35rem;margin-bottom:6px}
+  .booking-card .sub{color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.88rem;margin-bottom:26px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.3px;color:#333}
+  input,select,textarea{padding:12px 14px;border:1px solid var(--line);border-radius:6px;font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+  .error{color:var(--err);font-size:.78rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:1em}
+  .summary{grid-column:1/-1;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:18px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .summary strong{font-size:1.1rem}
+  .summary .total{color:var(--gold-dark);font-size:1.4rem;font-weight:700}
+  .form-actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .form-actions .btn{flex:1;min-width:180px}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000}
+  .success{display:none;text-align:center;padding:30px 10px}
+  .success.show{display:block}
+  .success .tick{width:64px;height:64px;border-radius:50%;background:#e8f5ee;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 18px}
+  .success h4{font-size:1.4rem;font-weight:400;margin-bottom:8px}
+  .success p{color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem;margin-bottom:6px}
+  .success .ref{display:inline-block;margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 18px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact-info div{margin-bottom:22px}
+  .contact-info h4{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:6px}
+  .contact-info p{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.95rem;color:#333}
+  .map{border-radius:10px;overflow:hidden;border:1px solid var(--line);height:100%;min-height:320px;background:#eee}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+
+  /* Footer */
+  footer{background:#0f0f0f;color:#c9c9c9;padding:50px 0 26px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.88rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+  .footer-grid h4{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:.5px}
+  .footer-grid a{display:block;color:#c9c9c9;padding:4px 0;transition:.2s}
+  .footer-grid a:hover{color:var(--gold)}
+  .footer-bottom{border-top:1px solid #2a2a2a;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#8a8a8a;font-size:.82rem}
+  @media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.footer-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">World Class <span>Hotel</span></div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#book">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#book" class="nav-cta">Book Now</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Mpape, Abuja · Nigeria</div>
+    <h1>Royal comfort, ten minutes from the heart of Abuja.</h1>
+    <p>An upper-class hotel and apartment offering the right mix of African culture, warm hospitality, and modern comfort — at prices that make sense.</p>
+    <a href="#book" class="btn btn-gold">Book Your Stay</a>
+    <a href="#rooms" class="btn btn-ghost">View Rooms</a>
+  </div>
+</section>
+
+<!-- ABOUT / FEATURES -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About Us</div>
+      <h2>A quiet retreat with royal treatment</h2>
+      <p>Located beside the Police Mobile Force quarters in Mpape, just a 10-minute drive from Abuja's city centre. Every suite is designed for comfort, privacy, and peace of mind.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>24/7 Security</h3><p>Round-the-clock surveillance and trained personnel for your peace of mind.</p></div>
+      <div class="feature"><h3>Uninterrupted Power</h3><p>Backup power so your stay is never interrupted by outages.</p></div>
+      <div class="feature"><h3>Free Wi-Fi</h3><p>High-speed internet throughout the property, at no extra cost.</p></div>
+      <div class="feature"><h3>Room Service</h3><p>Attentive staff available around the clock for every request.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Accommodation</div>
+      <h2>Our Suites</h2>
+      <p>Comfortably furnished rooms with modern amenities — choose the suite that fits your stay.</p>
+    </div>
+    <div class="room-grid">
+
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Super Executive Suite">
+        <div class="room-body">
+          <h3>Super Executive Suite</h3>
+          <div class="price">₦45,000 <small>/ night</small></div>
+          <ul>
+            <li>King-sized bed</li>
+            <li>Free Wi-Fi &amp; 24/7 cable TV</li>
+            <li>Air conditioning &amp; water heater</li>
+            <li>Executive furnishing</li>
+            <li>Smoke detectors &amp; 24/7 surveillance</li>
+          </ul>
+          <button class="btn btn-gold book-btn" data-room="Super Executive Suite" data-price="45000">Book This Suite</button>
+        </div>
+      </div>
+
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Executive Suite">
+        <div class="room-body">
+          <h3>Executive Suite</h3>
+          <div class="price">₦32,000 <small>/ night</small></div>
+          <ul>
+            <li>Queen-sized bed</li>
+            <li>Free Wi-Fi &amp; cable TV</li>
+            <li>Air conditioning</li>
+            <li>Work desk &amp; seating area</li>
+            <li>24/7 room service</li>
+          </ul>
+          <button class="btn btn-gold book-btn" data-room="Executive Suite" data-price="32000">Book This Suite</button>
+        </div>
+      </div>
+
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Apartment">
+        <div class="room-body">
+          <h3>Self-Contained Apartment</h3>
+          <div class="price">₦60,000 <small>/ night</small></div>
+          <ul>
+            <li>Separate bedroom &amp; living area</li>
+            <li>Kitchenette</li>
+            <li>Free Wi-Fi &amp; cable TV</li>
+            <li>Air conditioning throughout</li>
+            <li>Ideal for extended stays</li>
+          </ul>
+          <button class="btn btn-gold book-btn" data-room="Self-Contained Apartment" data-price="60000">Book This Suite</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="booking">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--gold)">Reservations</div>
+      <h2>Book your stay online</h2>
+      <p>Check availability and reserve in under a minute. You'll receive a confirmation reference instantly.</p>
+    </div>
+
+    <div class="booking-card">
+      <div id="bookingFormWrap">
+        <h3>Reservation details</h3>
+        <p class="sub">Fields marked * are required. No payment is taken online.</p>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="checkin">Check-in *</label>
+              <input type="date" id="checkin" name="checkin" required>
+              <div class="error" id="err-checkin"></div>
+            </div>
+            <div class="field">
+              <label for="checkout">Check-out *</label>
+              <input type="date" id="checkout" name="checkout" required>
+              <div class="error" id="err-checkout"></div>
+            </div>
+
+            <div class="field">
+              <label for="room">Room type *</label>
+              <select id="room" name="room" required>
+                <option value="">Select a suite…</option>
+                <option value="Super Executive Suite" data-price="45000">Super Executive Suite — ₦45,000/night</option>
+                <option value="Executive Suite" data-price="32000">Executive Suite — ₦32,000/night</option>
+                <option value="Self-Contained Apartment" data-price="60000">Self-Contained Apartment — ₦60,000/night</option>
+              </select>
+              <div class="error" id="err-room"></div>
+            </div>
+            <div class="field">
+              <label for="guests">Guests *</label>
+              <select id="guests" name="guests" required>
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+              <div class="error" id="err-guests"></div>
+            </div>
+
+            <div class="field">
+              <label for="name">Full name *</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Amina Bello" required>
+              <div class="error" id="err-name"></div>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 0803 000 0000" required>
+              <div class="error" id="err-phone"></div>
+            </div>
+            <div class="field full">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
+              <div class="error" id="err-email"></div>
+            </div>
+            <div class="field full">
+              <label for="notes">Special requests (optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Airport pickup, late check-in, etc."></textarea>
+            </div>
+
+            <div class="summary" id="summary">
+              <div>
+                <div id="summaryNights">Select dates and a room to see your total.</div>
+              </div>
+              <div class="total" id="summaryTotal">₦0</div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold">Confirm Reservation</button>
+              <button type="reset" class="btn btn-dark">Clear Form</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="success" id="success">
+        <div class="tick">✓</div>
+        <h4>Reservation received</h4>
+        <p>Thank you, <span id="successName"></span>. Our front desk will call you shortly to confirm availability and payment.</p>
+        <p id="successSummary"></p>
+        <div class="ref">Reference: <span id="successRef"></span></div>
+        <div style="margin-top:26px">
+          <button class="btn btn-dark" id="newBookingBtn">Make another booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Find us in Mpape, Abuja</h2>
+      <p>Plot K114 Patrick Aren Avenue, Mpape — beside the Police Mobile Force quarters.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div>
+          <h4>Address</h4>
+          <p>Plot K114 Patrick Aren Avenue,<br>Mpape, beside Police Mobile Force Quarters,<br>Abuja, Nigeria</p>
+        </div>
+        <div>
+          <h4>Phone</h4>
+          <p>0902 740 1220<br>0817 148 7115<br>0908 400 6152</p>
+        </div>
+        <div>
+          <h4>Email</h4>
+          <p>info@worldclasshotelng.com</p>
+        </div>
+        <div>
+          <h4>Reception hours</h4>
+          <p>Open 24 hours, 7 days a week</p>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map of World Class Hotel, Mpape, Abuja" loading="lazy"
+          src="https://www.google.com/maps?q=Mpape,+Abuja,+Nigeria&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>World Class Hotel &amp; Apartments</h4>
+        <p style="color:#a8a8a8;line-height:1.7">Upper-class hotel and apartments in Mpape, Abuja — African culture, royal treatment, and comfort at unbeatable prices.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#book">Book a Stay</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+2349027401220">0902 740 1220</a>
+        <a href="mailto:info@worldclasshotelng.com">info@worldclasshotelng.com</a>
+        <a href="#contact">Plot K114 Patrick Aren Ave, Mpape, Abuja</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> World Class Hotel &amp; Apartments. All rights reserved.</span>
+      <span>Mpape, Abuja · Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Dynamic year — fixes the stale 2015 footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('bookingForm');
+  const checkin = document.getElementById('checkin');
+  const checkout = document.getElementById('checkout');
+  const roomSel = document.getElementById('room');
+  const summaryNights = document.getElementById('summaryNights');
+  const summaryTotal = document.getElementById('summaryTotal');
+  const success = document.getElementById('success');
+  const formWrap = document.getElementById('bookingFormWrap');
+
+  // Restrict past dates
+  const today = new Date().toISOString().split('T')[0];
+  checkin.min = today;
+  checkout.min = today;
+
+  function nightsBetween(a,b){
+    const d1 = new Date(a), d2 = new Date(b);
+    return Math.round((d2 - d1) / 86400000);
+  }
+
+  function roomPrice(){
+    const opt = roomSel.options[roomSel.selectedIndex];
+    return opt && opt.dataset.price ? Number(opt.dataset.price) : 0;
+  }
+
+  function naira(n){
+    return '₦' + n.toLocaleString('en-NG');
+  }
+
+  function updateSummary(){
+    const a = checkin.value, b = checkout.value;
+    const price = roomPrice();
+    if(a && b && price){
+      const nights = nightsBetween(a,b);
+      if(nights > 0){
+        summaryNights.textContent = nights + (nights === 1 ? ' night' : ' nights') +
+          ' · ' + roomSel.value;
+        summaryTotal.textContent = naira(nights * price);
+        return;
+      }
+    }
+    summaryNights.textContent = 'Select dates and a room to see your total.';
+    summaryTotal.textContent = '₦0';
+  }
+
+  [checkin, checkout, roomSel].forEach(el => el.addEventListener('change', updateSummary));
+
+  // When check-in changes, keep checkout after check-in
+  checkin.addEventListener('change', function(){
+    if(checkin.value){
+      const nextDay = new Date(checkin.value);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const minOut = nextDay.toISOString().split('T')[0];
+      checkout.min = minOut;
+      if(checkout.value && checkout.value <= checkin.value){
+        checkout.value = minOut;
+      }
+    }
+    updateSummary();
+  });
+
+  function setError(id, msg){
+    const el = document.getElementById('err-' + id);
+    if(el) el.textContent = msg || '';
+  }
+
+  function clearErrors(){
+    ['checkin','checkout','room','guests','name','phone','email'].forEach(id => setError(id,''));
+  }
+
+  function validate(){
+    clearErrors();
+    let ok = true;
+
+    if(!checkin.value){ setError('checkin','Please choose a check-in date.'); ok = false; }
+    if(!checkout.value){ setError('checkout','Please choose a check-out date.'); ok = false; }
+    if(checkin.value && checkout.value && nightsBetween(checkin.value, checkout.value) < 1){
+      setError('checkout','Check-out must be after check-in.'); ok = false;
+    }
+    if(!roomSel.value){ setError('room','Please select a room type.'); ok = false; }
+
+    const name = document.getElementById('name').value.trim();
+    if(name.length < 2){ setError('name','Please enter your full name.'); ok = false; }
+
+    const phone = document.getElementById('phone').value.replace(/\s+/g,'');
+    if(!/^\+?\d{7,15}$/.test(phone)){ setError('phone','Enter a valid phone number.'); ok = false; }
+
+    const email = document.getElementById('email').value.trim();
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      setError('email','Enter a valid email address.'); ok = false;
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validate()) return;
+
+    const nights = nightsBetween(checkin.value, checkout.value);
+    const total = nights * roomPrice();
+    const ref = 'WCH-' + Date.now().toString(36).toUpperCase().slice(-6);
+
+    document.getElementById('successName').textContent =
+      document.getElementById('name').value.trim().split(' ')[0];
+    document.getElementById('successSummary').textContent =
+      roomSel.value + ' · ' + nights + (nights === 1 ? ' night' : ' nights') +
+      ' · ' + checkin.value + ' → ' + checkout.value + ' · Total ' + naira(total);
+    document.getElementById('successRef').textContent = ref;
+
+    // In a real deployment this is where you'd POST to a booking backend.
+    console.log('Booking payload:', {
+      reference: ref, checkin: checkin.value, checkout: checkout.value,
+      room: roomSel.value, guests: document.getElementById('guests').value,
+      name: document.getElementById('name').value,
+      phone: document.getElementById('phone').value,
+      email: document.getElementById('email').value,
+      notes: document.getElementById('notes').value,
+      nights, total
+    });
+
+    formWrap.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  form.addEventListener('reset', function(){
+    setTimeout(function(){ clearErrors(); updateSummary(); }, 0);
+  });
+
+  document.getElementById('newBookingBtn').addEventListener('click', function(){
+    form.reset();
+    clearErrors();
+    updateSummary();
+    success.classList.remove('show');
+    formWrap.style.display = 'block';
+    formWrap.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // "Book This Suite" buttons pre-select the room and jump to the form
+  document.querySelectorAll('.book-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      roomSel.value = btn.dataset.room;
+      updateSummary();
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){ checkin.focus(); }, 500);
+    });
+  });
+
+  updateSummary();
+})();
+</script>
+</body>
+</html>
